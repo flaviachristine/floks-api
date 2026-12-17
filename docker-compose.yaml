@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: floks-db
+    environment:
+      POSTGRES_DB: floks
+      POSTGRES_USER: floks
+      POSTGRES_PASSWORD: floks
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
